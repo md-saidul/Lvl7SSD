@@ -1,17 +1,24 @@
+# Manages configuration settings for the Flask application, including secret keys and database URIs. 
+# It loads environment variables from the .env file to keep sensitive information secure.
+# This prevents hardcoding sensitive information in the codebase
 import os
-from pathlib import Path
+from dotenv import load_dotenv
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv()
 
 class Config:
-    SECRET_KEY = os.getenv('SECRET_KEY')
+    SECRET_KEY = os.getenv("SECRET_KEY")
 
-    SQLALCHEMY_DATABASE_URI = (
-        f"sqlite:///{BASE_DIR / 'instance' / 'support.db'}"
+    SQLALCHEMY_DATABASE_URI = os.getenv(
+        "SQLALCHEMY_DATABASE_URI",
+        "sqlite:///users.db"
     )
 
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
-    SESSION_COOKIE_HTTPONLY = True
-    SESSION_COOKIE_SAMESITE = "Lax"
-    SESSION_COOKIE_SECURE = False
+    MONGODB_URI = os.getenv("MONGODB_URI")
+
+    MONGODB_DATABASE = os.getenv(
+        "MONGODB_DATABASE",
+        "support_cases"
+    )
