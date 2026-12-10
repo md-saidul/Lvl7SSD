@@ -1,0 +1,24 @@
+<!-- Student Dashboard -->
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+    <div class="welcome-card">
+        <h1>Student Dashboard</h1>
+        <p>Welcome, {{ user.full_name }}</p>
+
+        <hr>
+
+        <h3>Your account information</h3>
+        <p>Student ID: {{ user.student_id }}</p>
+        <p>Course {{ user.course }}</p>
+        <p>Role: {{ user.role.name }}</p>
+        
+        <hr>
+
+        <h3>Student Support</h3>
+        <p>Submit and track your support requests here</p>
+        <p>Will be added in stage 5 (placeholder)</p>
+    </div>
+{% endblock %}

@@ -1,0 +1,23 @@
+<!-- Admin Dashboard -->
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+    <div class="welcome-card">
+        <h1>Admin Dashboard</h1>
+        <p>Welcome, {{ user.full_name }}</p>
+        <p>You have admin access to the portal</p>
+        
+        <hr>
+
+        <h3>Admin Functions</h3>
+        <ul>
+            <li>Manage user accounts</li>
+            <li>Manages staff permissions</li>
+            <li>Assign support cases</li>
+            <li>Review audit logs</li>
+        </ul>
+        <p>Funtions will be added later (placeholder)</p>
+    </div>
+{% endblock %}

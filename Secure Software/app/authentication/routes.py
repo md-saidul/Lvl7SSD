@@ -30,8 +30,9 @@ def record_audit(
 
 @auth.route("/register", methods=["GET", "POST"])
 def register():
+    # Takes authenticated users to their respective dashboards
     if current_user.is_authenticated:
-        return redirect(url_for("auth.home"))
+        return redirect(url_for("dashboard.index"))
 
     form = RegistrationForm()
 
@@ -133,8 +134,9 @@ def register():
 @auth.route("/login", methods=["GET", "POST"])
 @limiter.limit("5 per minute")
 def login():
+    # Takes authenticated users to their respective dashboards  
     if current_user.is_authenticated:
-        return redirect(url_for("auth.home"))
+        return redirect(url_for("dashboard.index"))
 
     form = LoginForm()
 
@@ -174,7 +176,7 @@ def login():
                 "success"
             )
 
-            return redirect(url_for("auth.home"))
+            return redirect(url_for("dashboard.index"))
 
         record_audit(
             action = "failed_login",
@@ -216,4 +218,4 @@ def home():
     if not current_user.is_authenticated:
         return redirect(url_for("auth.login"))
 
-    return render_template("home.html")
+    return render_template("dashboard.index")

@@ -29,7 +29,7 @@ class User(UserMixin, db.Model):
     id = db.Column(db.Integer, primary_key=True)
 
     # Unique student ID for the user, cannot be null
-    student_id = db.Column(db.String(30), unique=True, nullable=False)
+    student_id = db.Column(db.String(30), unique=True, nullable=True)
 
     # Full name of the user, cannot be null
     full_name = db.Column(db.String(120), nullable=False)
@@ -41,7 +41,7 @@ class User(UserMixin, db.Model):
     password_hash = db.Column(db.String(255), nullable=False)
 
     # Course of the student, cannot be null
-    course = db.Column(db.String(120), nullable=False)
+    course = db.Column(db.String(120), nullable=True)
 
     # Foreign key linking to the Role model
     role_id = db.Column(db.Integer, db.ForeignKey("roles.id"), nullable=False)

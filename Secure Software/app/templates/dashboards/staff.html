@@ -1,0 +1,23 @@
+<!-- Staff Dashboard -->
+{% extends "base.html" %}
+
+{% block title %}Staff Dashboard{% endblock %}
+
+{% block content %}
+    <div class="welcome-card">
+        <h1>Staff Dashboard</h1>
+        <p>Welcome, {{ user.full_name }}</p>
+        <p>This dashboard provides access to your authorised support responsibilities</p>
+        
+        <hr>
+
+        <h3>Case Management</h3>
+        <ul>
+            <li>View assigned support cases</li>
+            <li>Update case statuses</li>
+            <li>Add staff notes</li>
+            <li>Review case updates</li>
+        </ul>
+        <p>Management will be added later (placeholder)</p>
+    </div>
+{% endblock %}

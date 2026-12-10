@@ -5,6 +5,10 @@ from app.config import Config
 from app.models import User
 from app.extensions import (db, login_manager, bcrypt, csrf, limiter)
 from app.authentication.routes import auth
+from app.dashboard.routes import dashboard
+from app.students.routes import student
+from app.staff.routes import staff
+from app.admin.routes import admin
 
 
 def create_app():
@@ -45,8 +49,12 @@ def create_app():
         except (ValueError, TypeError):
             return None
 
-    # Register authentication routes
+    # Registers authentication routes
     app.register_blueprint(auth)
+    app.register_blueprint(dashboard)
+    app.register_blueprint(student)
+    app.register_blueprint(staff)
+    app.register_blueprint(admin)
 
     @app.route("/")
     def index():
