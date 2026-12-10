@@ -1,7 +1,10 @@
 # Creates the Flask application instance and configures it using the settings defined in the Config class.
-from flask import Flask
+import os
+from flask import Flask, redirect, url_for
 from app.config import Config
-from app.extensions import db
+from app.models import User
+from app.extensions import (db, login_manager, bcrypt, csrf, limiter)
+from app.authentication.routes import auth
 
 
 def create_app():
@@ -13,7 +16,41 @@ def create_app():
 
     app.config.from_object(Config)
 
+    # Refuse to start without a real secret key
+    if not app.config.get("SECRET_KEY"):
+        raise RuntimeError(
+            "SECRET_KEY must be configured in .env"
+        )
+
+    os.makedirs(app.instance_path, exist_ok=True)
+
+    # Initialise extensions
     db.init_app(app)
+    login_manager.init_app(app)
+    bcrypt.init_app(app)
+    csrf.init_app(app)
+    limiter.init_app(app)
+
+    # Login configuration
+    login_manager.login_view = "auth.login"
+    login_manager.login_message = "Please log in to access this page"
+    login_manager.login_message_category = "warning"
+    login_manager.session_protection = "strong"
+
+    # Load authenticated users
+    @login_manager.user_loader
+    def load_user(user_id):
+        try:
+            return db.session.get(User, int(user_id))
+        except (ValueError, TypeError):
+            return None
+
+    # Register authentication routes
+    app.register_blueprint(auth)
+
+    @app.route("/")
+    def index():
+        return redirect(url_for('auth.home'))
 
     return app
 

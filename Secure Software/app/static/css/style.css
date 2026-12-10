@@ -1,0 +1,161 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #f87f41;
+}
+
+.navbar {
+    background: #4a0021;
+    color: #f87f41;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: #f87f41;
+    text-decoration: none;
+}
+
+.nav-links form {
+    margin: 0;
+}
+
+.nav-button {
+    margin-top: 10px;
+    background: #f87f41;
+    color: #4a0021;
+    padding: 6px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.nav-button:hover {
+    background: #ffa18a;
+}
+
+.container {
+    max-width: 850px;
+    margin: 45px auto;
+    padding: 20px;
+}
+
+.auth-card,
+.welcome-card {
+    background: #4a0021;
+    max-width: 480px;
+    margin: 20px auto;
+    padding: 32px;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+}
+
+.auth-card h1, p,
+.welcome-card h1 {
+    margin-top: 0;
+    color: #f87f41;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd3dc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 5px;
+    background: #f87f41;
+    color: #4a0021;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background: #ffa18a;
+}
+
+.auth-footer {
+    margin-top: 22px;
+    text-align: center;
+}
+
+.auth-footer a {
+    color: #f87f41;
+}
+
+.alert {
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+.success {
+    background: #d9f3e2;
+    color: #14532d;
+}
+
+.danger {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.warning {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.error {
+    display: block;
+    color: #b91c1c;
+    margin-top: 5px;
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 15px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .container {
+        margin: 20px auto;
+    }
+
+    .auth-card {
+        padding: 22px;
+    }
+}

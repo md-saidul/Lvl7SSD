@@ -1,6 +1,7 @@
 # This file defines the database models for the application, including User, Role, and AuditLog.
 from datetime import datetime, timezone
 from app.extensions import db
+from flask_login import UserMixin
 
 # Stores the current UTC time for auditing purposes
 def get_current_utc():
@@ -20,7 +21,7 @@ class Role(db.Model):
     users = db.relationship("User", back_populates="role")
 
 
-class User(db.Model):
+class User(UserMixin, db.Model):
     # Creates a table named "users"
     __tablename__ = "users"
 
@@ -54,6 +55,12 @@ class User(db.Model):
     # Relationship with the Role model
     role = db.relationship("Role", back_populates="users")
 
+    @property
+    def is_active(self):
+        return self.account_status == "active"
+
+    def get_id(self):
+        return str(self.id)
 
 class AuditLog(db.Model):
     # Creates a table named "audit_logs"
@@ -63,7 +70,7 @@ class AuditLog(db.Model):
     id = db.Column(db.Integer, primary_key=True)
 
     # ID of the user who performed the action, cannot be null
-    action_user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
+    actor_user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=True)
 
     # Description of the action performed, cannot be null
     action = db.Column(db.String(255), nullable=False)
@@ -72,7 +79,7 @@ class AuditLog(db.Model):
     resource_type = db.Column(db.String(50), nullable=False)
 
     # ID of the resource affected by the action, cannot be null
-    resource_id = db.Column(db.Integer, nullable=False)
+    resource_id = db.Column(db.Integer, nullable=True)
 
     # Outcome of the action performed, cannot be null
     outcome = db.Column(db.String(30), nullable=False)

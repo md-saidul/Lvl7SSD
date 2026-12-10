@@ -22,3 +22,23 @@ class Config:
         "MONGODB_DATABASE",
         "support_cases"
     )
+
+    # Session Security
+    SESSION_COOKIE_HTTPONLY = True
+    SESSION_COOKIE_SAMESITE = "Lax"
+
+    SESSION_COOKIE_SECURE = (
+        os.getenv("COOKIE_SECURE", "false").lower() == "true"
+    )
+
+    # CSRF protection
+    WTF_CSRF_ENABLED = True
+    WTF_CSRF_TIME_LIMIT = 3600
+
+    # Session lifetime
+    PERMAMENT_SESSION_LIFETIME = 1800
+
+    RATELIMIT_STORAGE_URI = os.getenv(
+        "RATELIMIT_STORAGE_URI",
+        "memory://"
+    )
