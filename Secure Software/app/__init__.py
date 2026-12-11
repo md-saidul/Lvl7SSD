@@ -9,6 +9,7 @@ from app.dashboard.routes import dashboard
 from app.students.routes import student
 from app.staff.routes import staff
 from app.admin.routes import admin
+from pymongo import MongoClient
 
 
 def create_app():
@@ -55,6 +56,20 @@ def create_app():
     app.register_blueprint(student)
     app.register_blueprint(staff)
     app.register_blueprint(admin)
+
+    # MongoDB Connection
+    mongo_client = MongoClient(app.config["MONGODB_URI"], serverSelectionTimeoutMS=5000)
+    mongo_client.admin.command("ping")
+
+    app.extensions["mongo_client"] = mongo_client
+    app.extensions["mongo_db"] = mongo_client[app.config["MONGODB_DATABASE"]]
+
+    app.extensions["mongo_db"].support_requests.create_index(
+        [
+            ("student_user_id", 1),
+            ("created_at", 1)
+        ]
+    )
 
     @app.route("/")
     def index():

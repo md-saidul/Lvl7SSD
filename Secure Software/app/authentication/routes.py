@@ -218,4 +218,4 @@ def home():
     if not current_user.is_authenticated:
         return redirect(url_for("auth.login"))
 
-    return render_template("dashboard.index")
+    return redirect(url_for("dashboard.index"))

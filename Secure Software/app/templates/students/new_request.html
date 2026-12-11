@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="welcome-card request-card">
+        <div class="page-heading">
+            <h1>Submit a Support Request</h1>
+        </div>
+
+        <hr>
+
+        <form method="POST">
+            {{ form.hidden_tag() }}
+    
+            <div class="form-group">
+                {{ form.category.label }}
+                {{ form.category(class="form-control") }}
+
+                {% for error in form.category.errors %}
+                    <span class="error">{{ error }}</span>
+                {% endfor %}
+            </div>
+    
+            <div class="form-group">
+                {{ form.subject.label }}
+                {{ form.subject(
+                    class="form-control", 
+                    placeholder="Enter a subject"
+                ) }}
+
+                {% for error in form.subject.errors %}
+                    <span class="error">{{ error }}</span>
+                {% endfor %}
+            </div>
+    
+            <div class="form-group">
+                {{ form.description.label }}
+                {{ form.description(
+                    class="form-control description-field",
+                    rows="6",
+                    placeholder="Please describe your problem"
+                ) }}
+
+                {% for error in form.description.errors %}
+                    <span class="error">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <div class="form-actions">
+                {{ form.submit(class="btn-primary") }}
+
+                <a href="{{ url_for('student.dashboard') }}"
+                    class="btn-secondary">
+                    Back to dashboard
+                </a>
+            </div>
+        </form>
+    </div>
+    
+{% endblock %}

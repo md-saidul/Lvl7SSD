@@ -3,6 +3,7 @@
 # This prevents hardcoding sensitive information in the codebase
 import os
 from dotenv import load_dotenv
+from datetime import timedelta
 
 load_dotenv()
 
@@ -36,7 +37,7 @@ class Config:
     WTF_CSRF_TIME_LIMIT = 3600
 
     # Session lifetime
-    PERMAMENT_SESSION_LIFETIME = 1800
+    PERMANENT_SESSION_LIFETIME = timedelta(minutes=30)
 
     RATELIMIT_STORAGE_URI = os.getenv(
         "RATELIMIT_STORAGE_URI",

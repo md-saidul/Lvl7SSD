@@ -158,3 +158,237 @@ body {
         padding: 22px;
     }
 }
+
+
+/* ================================
+   STUDENT SUPPORT REQUEST PAGES
+================================ */
+
+.request-card,
+.requests-card {
+    max-width: 750px;
+    width: 100%;
+    margin: 20px auto;
+}
+
+.page-heading {
+    margin-bottom: 22px;
+}
+
+.page-heading h1 {
+    color: #f87f41;
+    margin-bottom: 10px;
+}
+
+.page-heading p {
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+.request-card hr,
+.requests-card hr {
+    border: 0;
+    border-top: 1px solid rgba(248, 127, 65, 0.4);
+    margin: 22px 0;
+}
+
+/* Form fields */
+
+.request-card .form-group label {
+    display: block;
+    color: #f87f41;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.request-card .form-control {
+    background: #ffffff;
+    color: #333333;
+    border: 1px solid #f87f41;
+    border-radius: 6px;
+    padding: 12px;
+    width: 100%;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+}
+
+.request-card .form-control:focus {
+    outline: 2px solid #f87f41;
+    outline-offset: 2px;
+}
+
+.description-field {
+    resize: vertical;
+    min-height: 140px;
+}
+
+/* Buttons */
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-top: 25px;
+}
+
+.form-actions .btn-primary {
+    width: auto;
+    padding: 12px 20px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn-secondary {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #ffffff;
+    color: #4a0021;
+    border: 2px solid #f87f41;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    text-align: center;
+}
+
+.btn-secondary:hover {
+    background: #ffa18a;
+}
+
+/* Request table */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.requests-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    color: #ffffff;
+}
+
+.requests-table th {
+    background: #f87f41;
+    color: #4a0021;
+    padding: 14px 10px;
+    text-align: left;
+}
+
+.requests-table td {
+    padding: 14px 10px;
+    border-bottom: 1px solid rgba(248, 127, 65, 0.35);
+}
+
+.requests-table tr:hover {
+    background: rgba(248, 127, 65, 0.10);
+}
+
+/* Status labels */
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-submitted {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.status-in-progress {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-resolved,
+.status-closed {
+    background: #d9f3e2;
+    color: #14532d;
+}
+
+/* Empty requests message */
+
+.empty-state {
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.empty-state h3 {
+    color: #f87f41;
+}
+
+.empty-state p {
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+.action-divider {
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.dashboard-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.dashboard-actions .btn-primary,
+.dashboard-actions .btn-secondary {
+    display: inline-block;
+    width: auto;
+    min-width: 180px;
+    padding: 12px 20px;
+    text-decoration: none;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+    .dashboard-actions {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .dashboard-actions .btn-primary,
+    .dashboard-actions .btn-secondary {
+        width:100%;
+    }
+
+    .request-card,
+    .requests-card {
+        padding: 22px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-actions .btn-primary,
+    .btn-secondary {
+        width: 100%;
+        text-align: center;
+    }
+
+    .requests-table {
+        font-size: 13px;
+    }
+
+    .requests-table th,
+    .requests-table td {
+        padding: 10px 8px;
+    }
+}

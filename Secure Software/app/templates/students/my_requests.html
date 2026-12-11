@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="welcome-card requests-card">
+        <div class="page-heading">
+            <h2>My Support Requests</h2>
+        </div>
+
+        <hr>
+
+        {% if requests %}
+            <div class="table-wrapper">
+                <table class="requests-table">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Date Submission</th>
+                        </tr>
+                    </thead>
+        
+                    <tbody>
+                        {% for request in requests %}
+                        <tr>
+                            <td>{{ request.subject }}</td>
+                            <td>{{ request.category|replace('_', ' ')|title }}</td>
+                            <td>
+                                <span class="status-badge
+                                    status-{{ request.status|lower|replace(' ', '_')}}">
+                                    {{ request.status|replace('_', ' ')|title }}
+                                </span>
+                            </td>
+
+                            <td>{{ request.created_at.strftime('%d/%m/%Y') }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        {% else %}
+            <div class="empty-state">
+                <h3>No Support Requests Yet</h3>
+                <p>You have not summitted any requests yet.</p>
+            </div>
+        {% endif %}
+
+        <hr>
+    
+        <div class="form-actions">
+            <a href="{{ url_for('student.new_request') }}"
+                class="btn-primary">
+                Submit a Request
+            </a>
+
+            <a href="{{ url_for('student.dashboard') }}"
+                class="btn-secondary">
+                Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+{% endblock %}

@@ -7,7 +7,7 @@ def connect_mongo(uri, db_name):
 
     client = MongoClient(uri, serverSelectionTimeoutMS=5000)  # 5 seconds timeout
 
-    # Check database connection
+    # Checks database connection
     client.admin.command('ping')
 
     database = client[db_name]

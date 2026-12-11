@@ -19,6 +19,17 @@
 
         <h3>Student Support</h3>
         <p>Submit and track your support requests here</p>
-        <p>Will be added in stage 5 (placeholder)</p>
+
+        <div class="dashboard-actions">
+            <a href="{{ url_for('student.new_request') }}" class="btn-primary">
+                Submit a Request
+            </a>
+
+            <span class="action-divider">or</span>
+
+            <a href="{{ url_for('student.my_requests') }}" class="btn-primary">
+                View My Requests
+            </a>
+        </div>
     </div>
 {% endblock %}
